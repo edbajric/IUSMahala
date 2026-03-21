@@ -65,7 +65,7 @@ def advisor_agent(question: str):
     and returns a summarized answer with evaluation metrics.
     """
     start_total = time.time()
-    model_name = "llama3-70b-8192"  # Use a real production model
+    model_name = "llama-3.3-70b-versatile"
 
     tools = [{
         "type": "function",
