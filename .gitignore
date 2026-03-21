@@ -1,11 +1,15 @@
 __pycache__/
 *.py[cod]
+*.pyc
+*.pyo
+*.pyd
 *.so
 *.egg
 *.egg-info/
 dist/
 build/
 .eggs/
+*.sqlite3
 
 .venv/
 venv/
@@ -21,6 +25,7 @@ ENV/
 node_modules/
 
 *.log
+advisor_audit.log
 
 htmlcov/
 .coverage
