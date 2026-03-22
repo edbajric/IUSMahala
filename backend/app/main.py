@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from .models.schemas import PostCreate, AdvisorQuery
 import httpx
 from .agents.advisor import advisor_agent
+from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
@@ -13,7 +14,13 @@ app = FastAPI(title="IUS Mahala AI Backend")
 supabase = create_client(os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_SERVICE_ROLE_KEY"))
 ZAPIER_WEBHOOK_URL = os.getenv("ZAPIER_WEBHOOK_URL")
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.post("/api/v1/posts")
 async def create_mahala_post(post: PostCreate):
